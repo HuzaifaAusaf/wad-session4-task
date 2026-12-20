@@ -19,42 +19,52 @@
         </svg>
         <span>NEXORA <em>AI</em></span>
       </a>
-      <span class="top-note">A space for ideas</span>
+      <span class="top-note"><span class="signal"></span> AI workspace</span>
     </header>
     <main class="page">
       <% if (chats.length === 0) { %>
         <section class="welcome" aria-labelledby="welcome-title">
-          <div class="celestial" aria-hidden="true">
-            <svg viewBox="0 0 220 128" fill="none">
+          <div class="welcome-copy">
+            <p class="eyebrow">NEXORA / INTELLIGENCE STUDIO</p>
+            <h1 id="welcome-title">NEXORA <em>AI</em></h1>
+            <p class="tagline">Your workspace for ideas.</p>
+            <blockquote>“Every great idea begins with curiosity.”</blockquote>
+          </div>
+          <div class="orb-art" aria-hidden="true">
+            <svg viewBox="0 0 320 260" fill="none">
               <defs>
-                <linearGradient id="star-fill" x1="83" y1="19" x2="140" y2="105" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#ffd994"/><stop offset=".52" stop-color="#d998cf"/><stop offset="1" stop-color="#7963b5"/>
+                <radialGradient id="orb" cx="32%" cy="24%" r="78%">
+                  <stop stop-color="#b6fbff"/><stop offset=".23" stop-color="#29c7ff"/>
+                  <stop offset=".52" stop-color="#5b68f6"/><stop offset=".78" stop-color="#7137bd"/><stop offset="1" stop-color="#19204e"/>
+                </radialGradient>
+                <linearGradient id="ring" x1="30" y1="170" x2="290" y2="70" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#354fbe"/><stop offset=".45" stop-color="#65efff"/><stop offset=".75" stop-color="#b58aff"/><stop offset="1" stop-color="#354fbe"/>
                 </linearGradient>
+                <clipPath id="orb-clip"><circle cx="160" cy="128" r="76"/></clipPath>
               </defs>
-              <ellipse cx="110" cy="70" rx="83" ry="23" transform="rotate(-19 110 70)" stroke="#a98ac4" stroke-width="1.5"/>
-              <ellipse cx="110" cy="70" rx="70" ry="16" transform="rotate(16 110 70)" stroke="#d4a9c7" stroke-width="1.5"/>
-              <path d="M110 12c5 28 14 39 40 48-26 7-35 20-40 49-6-29-15-42-41-49 26-9 35-20 41-48Z" fill="url(#star-fill)" stroke="#75568e" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M49 15c1.6 8 4.1 11 12 13-7.9 2-10.4 5-12 13-2-8-4.5-11-12-13 7.5-2 10-5 12-13ZM173 78c1.5 7 4 9.5 11 11-7 2-9.5 4-11 11-2-7-4-9-11-11 7-1.5 9-4 11-11Z" fill="#b76ca5"/>
-              <circle cx="158" cy="23" r="3" fill="#e9b16c"/><circle cx="41" cy="83" r="3" fill="#9a76ba"/>
+              <circle cx="160" cy="128" r="95" stroke="#5a78d7" stroke-opacity=".45"/>
+              <circle cx="160" cy="128" r="111" stroke="#5a78d7" stroke-opacity=".3" stroke-dasharray="3 6"/>
+              <ellipse cx="160" cy="130" rx="135" ry="33" transform="rotate(-22 160 130)" stroke="url(#ring)" stroke-width="2"/>
+              <circle cx="160" cy="128" r="76" fill="url(#orb)" stroke="#81dfff" stroke-opacity=".7"/>
+              <g clip-path="url(#orb-clip)" stroke="#c8edff" stroke-opacity=".35" stroke-width="1.2">
+                <% for (let i = 0; i < 12; i++) { %>
+                  <path d="M65 <%= 73 + i * 10 %> C105 <%= 43 + i * 10 %> 183 <%= 123 + i * 8 %> 255 <%= 60 + i * 11 %>"/>
+                <% } %>
+              </g>
+              <path d="M36 177c18 15 76 7 141-19 61-24 110-55 120-74" stroke="url(#ring)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="65" cy="66" r="3" fill="#76edff"/><circle cx="260" cy="173" r="3" fill="#b58aff"/>
             </svg>
           </div>
-          <p class="eyebrow">YOUR AI COMPANION</p>
-          <h1 id="welcome-title">NEXORA <em>AI</em></h1>
-          <p class="tagline">A little spark for every question.</p>
-          <blockquote>“Every great idea begins with curiosity.”</blockquote>
         </section>
         <section class="suggestions" aria-label="Conversation starters">
           <button type="button" class="suggestion" data-prompt="Explain a programming concept with a simple example.">
-            <span class="card-label">✦ &nbsp; EXPLORE</span>
-            <span class="card-title">Explain a concept</span>
+            <span class="card-label">✦ &nbsp; EXPLORE</span><span class="card-title">Explain a concept</span>
           </button>
           <button type="button" class="suggestion" data-prompt="Help me review my code.">
-            <span class="card-label">◇ &nbsp; CREATE</span>
-            <span class="card-title">Review my code</span>
+            <span class="card-label">◇ &nbsp; CREATE</span><span class="card-title">Review my code</span>
           </button>
           <button type="button" class="suggestion" data-prompt="Help me plan a new project.">
-            <span class="card-label">✧ &nbsp; PLAN</span>
-            <span class="card-title">Brainstorm a project</span>
+            <span class="card-label">✧ &nbsp; PLAN</span><span class="card-title">Brainstorm a project</span>
           </button>
         </section>
       <% } %>

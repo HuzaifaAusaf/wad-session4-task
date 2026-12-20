@@ -5,14 +5,14 @@
 */
 
 .markdown-body {
-  --md-text: #1f2328;
-  --md-muted: #59636e;
-  --md-border: rgba(0, 0, 0, 0.15);
-  --md-code-bg: rgba(255, 255, 255, 0.55);
-  --md-pre-bg: #1e1e1e;
-  --md-pre-text: #e6e6e6;
-  --md-link: #0b5394;
-  --md-accent: darkcyan;
+  --md-text: #e3eaff;
+  --md-muted: #a1aec9;
+  --md-border: #354360;
+  --md-code-bg: #222e47;
+  --md-pre-bg: #0c1220;
+  --md-pre-text: #e3eaff;
+  --md-link: #75dfff;
+  --md-accent: #73dfff;
 
   color: var(--md-text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -97,7 +97,7 @@
   color: var(--md-muted);
 }
 .markdown-body mark {
-  background-color: #fff3a3;
+  background-color: #53466f;
   padding: 0 3px;
   border-radius: 3px;
 }
@@ -196,7 +196,7 @@
 .markdown-body kbd {
   font-size: 0.85em;
   padding: 2px 6px;
-  background-color: #fff;
+  background-color: #222e47;
   border: 1px solid var(--md-border);
   border-bottom-width: 2px;
   border-radius: 5px;
@@ -207,7 +207,7 @@
   padding: 4px 14px;
   border-left: 4px solid var(--md-accent);
   color: var(--md-muted);
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(115, 159, 255, 0.09);
   border-radius: 0 6px 6px 0;
 }
 .markdown-body blockquote > :last-child {
@@ -238,10 +238,10 @@
 }
 .markdown-body th {
   font-weight: 600;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(115, 159, 255, 0.16);
 }
 .markdown-body tr:nth-child(even) td {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(115, 159, 255, 0.06);
 }
 
 /* ---------- Images ---------- */
