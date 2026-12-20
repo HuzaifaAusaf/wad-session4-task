@@ -1,82 +1,41 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
-  padding: 15px 10px;
-  margin-inline: 400px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  color: #182c35;
+  background: #f6f9fa;
 }
-
 nav {
-  background-color: cadetblue;
-  padding: 15px 10px;
+  background: #176b70;
+  color: white;
+  padding: 16px;
   border-radius: 10px;
-  position: sticky;
-  top: 10px;
 }
-
-.chats {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 20px 0;
-  .chat {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    .user {
-      display: flex;
-      justify-content: flex-end;
-      background-color: rgba(169, 169, 169, 0.681);
-      margin-inline-start: auto;
-      border-radius: 10px;
-      width: fit-content;
-      padding: 10px;
-    }
-    .ai {
-      display: flex;
-      justify-content: flex-start;
-      background-color: rgba(169, 169, 169, 0.681);
-      margin-inline-start: auto;
-      border-radius: 10px;
-      width: 100%;
-      padding: 10px;
-    }
-  }
-}
-
+h1 { font-size: 1.5rem; margin: 0; }
+.chats { display: grid; gap: 20px; padding: 20px 0; }
+.chat { display: grid; gap: 8px; min-width: 0; }
+.user, .ai { padding: 12px; border-radius: 10px; overflow-wrap: anywhere; }
+.user { background: #d7e9ed; justify-self: end; margin: 0; white-space: pre-wrap; }
+.ai { background: white; border: 1px solid #d5e0e3; white-space: pre-wrap; }
+.ai:has(> *) { white-space: normal; }
+small { color: #506570; }
+.empty { text-align: center; padding: 40px 0; }
 .prompt-box {
-  background-color: darkcyan;
-  position: sticky;
-  /* width: 100%; */
-  bottom: 10px;
+  display: grid;
+  gap: 8px;
+  background: #e1eef0;
   border-radius: 10px;
-  padding: 5px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  left: 0;
-  right: 0;
-
-  input {
-    width: 80%;
-    padding: 15px 10px;
-    border-radius: 10px;
-    border: none;
-  }
-  button {
-    width: 20%;
-    background-color: white;
-    border: none;
-    border-radius: 10px;
-  }
+  padding: 14px;
+  position: sticky;
+  bottom: 8px;
 }
-
-@media (width <= 1500px) {
-  body {
-    margin: 0;
-  }
+.input-row { display: flex; gap: 8px; }
+input, select, button { font: inherit; padding: 10px; border: 1px solid #9db5ba; border-radius: 7px; }
+input { flex: 1; min-width: 0; }
+button { background: #176b70; color: white; cursor: pointer; }
+.error { color: #9c2020; }
+@media (max-width: 450px) {
+  .input-row { flex-direction: column; }
 }
