@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
-    "test": "node --test"
+    "test": "node --test",
+    "sync-template": "node sync-template.js"
   },
   "keywords": [],
   "author": "",

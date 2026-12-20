@@ -2,17 +2,16 @@ import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import ejs from "ejs";
+import { homeTemplate } from "./home-template.js";
 import { generateText } from "ai";
 import { google } from "@ai-sdk/google";
 import { describeGenerationError } from "./generation-errors.js";
 import { MODELS, DEFAULT_MODEL, SYSTEM_PROMPT, isSupportedModel, buildMessages } from "./chat-config.js";
 
 const app = express();
-// Read the template from a fixed path so Vercel can trace it into the function.
-const renderHome = ejs.compile(readFileSync(path.join(process.cwd(), "views", "home.ejs"), "utf8"));
+// The template is bundled as a module for Vercel Functions.
+const renderHome = ejs.compile(homeTemplate);
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 
