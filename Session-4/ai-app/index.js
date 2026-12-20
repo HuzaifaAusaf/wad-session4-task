@@ -43,7 +43,34 @@ const chatSchema = new mongoose.Schema({
 
 const Chat = mongoose.model("chat", chatSchema);
 
+// Reuse a connection across requests on warm Vercel instances.
+let connectionPromise;
+async function ensureDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!process.env.MONGO_URI) throw new Error("MONGO_URI is missing");
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(process.env.MONGO_URI, {
+      serverSelectionTimeoutMS: 8000,
+      maxPoolSize: 5,
+    }).finally(() => { connectionPromise = undefined; });
+  }
+  await connectionPromise;
+}
+
+function databaseUnavailable(res, selectedModel = DEFAULT_MODEL, prompt = "") {
+  return res.status(503).type("html").send(renderHome({
+    chats: [], models: MODELS, selectedModel, prompt,
+    error: "Chat history is temporarily unavailable. Please try again.",
+  }));
+}
+
 app.get("/", async (req, res) => {
+  try {
+    await ensureDatabase();
+  } catch (error) {
+    console.error("Database connection failed:", error.name);
+    return databaseUnavailable(res);
+  }
   const chats = await Chat.find({ chat_id: req.chatId }).sort({ createdAt: 1, _id: 1 }).lean();
   res.type("html").send(renderHome({ chats, models: MODELS, selectedModel: DEFAULT_MODEL, error: null }));
 });
@@ -51,6 +78,12 @@ app.get("/", async (req, res) => {
 app.post("/new", async (req, res) => {
   const prompt = typeof req.body.prompt === "string" ? req.body.prompt.trim() : "";
   const model = req.body.model;
+  try {
+    await ensureDatabase();
+  } catch (error) {
+    console.error("Database connection failed:", error.name);
+    return databaseUnavailable(res, isSupportedModel(model) ? model : DEFAULT_MODEL, prompt);
+  }
   if (!prompt || prompt.length > 5000 || !isSupportedModel(model)) {
     const chats = await Chat.find({ chat_id: req.chatId }).sort({ createdAt: 1, _id: 1 }).lean();
     return res.status(400).type("html").send(renderHome({
@@ -96,10 +129,9 @@ app.use((error, req, res, next) => {
   res.status(500).send("Something went wrong. Please try again.");
 });
 
-const port = process.env.PORT || 3000;
-mongoose.connect(process.env.MONGO_URI).then(() => {
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 3000;
   app.listen(port, () => console.log(`Server is running at http://localhost:${port}`));
-}).catch((error) => {
-  console.error("Database connection failed:", error.message);
-  process.exitCode = 1;
-});
+}
