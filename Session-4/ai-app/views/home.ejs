@@ -11,36 +11,84 @@
     <title>NEXORA AI</title>
   </head>
   <body>
-    <nav><h1>NEXORA AI</h1></nav>
-    <main class="chats" aria-label="Conversation">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="NEXORA AI home">
+        <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2c2.4 10.7 6.1 14.4 17 17-10.9 2.6-14.6 6.3-17 17C17.4 25.3 13.7 21.6 3 19 13.7 16.4 17.4 12.7 20 2Z" fill="currentColor"/>
+          <circle cx="32" cy="32" r="3" fill="currentColor"/>
+        </svg>
+        <span>NEXORA <em>AI</em></span>
+      </a>
+      <span class="top-note">A space for ideas</span>
+    </header>
+    <main class="page">
       <% if (chats.length === 0) { %>
-        <p class="empty">Ask anything to start a conversation.</p>
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="celestial" aria-hidden="true">
+            <svg viewBox="0 0 220 128" fill="none">
+              <defs>
+                <linearGradient id="star-fill" x1="83" y1="19" x2="140" y2="105" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffd994"/><stop offset=".52" stop-color="#d998cf"/><stop offset="1" stop-color="#7963b5"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="110" cy="70" rx="83" ry="23" transform="rotate(-19 110 70)" stroke="#a98ac4" stroke-width="1.5"/>
+              <ellipse cx="110" cy="70" rx="70" ry="16" transform="rotate(16 110 70)" stroke="#d4a9c7" stroke-width="1.5"/>
+              <path d="M110 12c5 28 14 39 40 48-26 7-35 20-40 49-6-29-15-42-41-49 26-9 35-20 41-48Z" fill="url(#star-fill)" stroke="#75568e" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M49 15c1.6 8 4.1 11 12 13-7.9 2-10.4 5-12 13-2-8-4.5-11-12-13 7.5-2 10-5 12-13ZM173 78c1.5 7 4 9.5 11 11-7 2-9.5 4-11 11-2-7-4-9-11-11 7-1.5 9-4 11-11Z" fill="#b76ca5"/>
+              <circle cx="158" cy="23" r="3" fill="#e9b16c"/><circle cx="41" cy="83" r="3" fill="#9a76ba"/>
+            </svg>
+          </div>
+          <p class="eyebrow">YOUR AI COMPANION</p>
+          <h1 id="welcome-title">NEXORA <em>AI</em></h1>
+          <p class="tagline">A little spark for every question.</p>
+          <blockquote>“Every great idea begins with curiosity.”</blockquote>
+        </section>
+        <section class="suggestions" aria-label="Conversation starters">
+          <button type="button" class="suggestion" data-prompt="Explain a programming concept with a simple example.">
+            <span class="card-label">✦ &nbsp; EXPLORE</span>
+            <span class="card-title">Explain a concept</span>
+          </button>
+          <button type="button" class="suggestion" data-prompt="Help me review my code.">
+            <span class="card-label">◇ &nbsp; CREATE</span>
+            <span class="card-title">Review my code</span>
+          </button>
+          <button type="button" class="suggestion" data-prompt="Help me plan a new project.">
+            <span class="card-label">✧ &nbsp; PLAN</span>
+            <span class="card-title">Brainstorm a project</span>
+          </button>
+        </section>
       <% } %>
-      <% chats.forEach(c => { %>
-        <article class="chat">
-          <p class="user"><%= c.user_prompt %></p>
-          <% if (c.ai_response) { %>
-            <div class="ai markdown-body"><%= c.ai_response %></div>
-          <% } else { %>
-            <p class="empty"><%= c.status === "failed" ? "Question saved. Gemini could not respond." : "Question saved. Response pending." %></p>
-          <% } %>
-          <% if (c.model) { %><small>Model: <%= c.model %></small><% } %>
-        </article>
-      <% }) %>
-    </main>
-    <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
-    <form class="prompt-box" action="/new" method="post">
-      <label for="model">Gemini model</label>
-      <select id="model" name="model" required>
-        <% models.forEach(m => { %>
-          <option value="<%= m.id %>" <%= m.id === selectedModel ? "selected" : "" %>><%= m.label %></option>
+      <section class="chats" aria-label="Conversation">
+        <% chats.forEach(c => { %>
+          <article class="chat">
+            <p class="user"><%= c.user_prompt %></p>
+            <% if (c.ai_response) { %>
+              <div class="ai markdown-body"><%= c.ai_response %></div>
+            <% } else { %>
+              <p class="empty"><%= c.status === "failed" ? "Question saved. Gemini could not respond." : "Question saved. Response pending." %></p>
+            <% } %>
+            <% if (c.model) { %><small>Model: <%= c.model %></small><% } %>
+          </article>
         <% }) %>
-      </select>
-      <label for="prompt">Your question</label>
-      <div class="input-row">
-        <input id="prompt" type="text" name="prompt" value="<%= typeof prompt === 'string' ? prompt : '' %>" placeholder="Ask anything you want" maxlength="5000" required />
-        <button type="submit">Submit</button>
-      </div>
-    </form>
+      </section>
+      <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+      <form class="prompt-box" action="/new" method="post">
+        <div class="composer-header">
+          <label for="prompt">Your question</label>
+          <div class="model-control">
+            <label for="model">Model</label>
+            <select id="model" name="model" required>
+              <% models.forEach(m => { %>
+                <option value="<%= m.id %>" <%= m.id === selectedModel ? "selected" : "" %>><%= m.label %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <input id="prompt" type="text" name="prompt" value="<%= typeof prompt === 'string' ? prompt : '' %>" placeholder="Ask anything you want" maxlength="5000" required />
+          <button class="send" type="submit">Send <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </main>
   </body>
 </html>
