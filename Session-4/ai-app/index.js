@@ -2,13 +2,17 @@ import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import ejs from "ejs";
 import { generateText } from "ai";
 import { google } from "@ai-sdk/google";
 import { describeGenerationError } from "./generation-errors.js";
 import { MODELS, DEFAULT_MODEL, SYSTEM_PROMPT, isSupportedModel, buildMessages } from "./chat-config.js";
 
 const app = express();
-app.set("view engine", "ejs");
+// Read the template from a fixed path so Vercel can trace it into the function.
+const renderHome = ejs.compile(readFileSync(path.join(process.cwd(), "views", "home.ejs"), "utf8"));
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 
@@ -42,7 +46,7 @@ const Chat = mongoose.model("chat", chatSchema);
 
 app.get("/", async (req, res) => {
   const chats = await Chat.find({ chat_id: req.chatId }).sort({ createdAt: 1, _id: 1 }).lean();
-  res.render("home", { chats, models: MODELS, selectedModel: DEFAULT_MODEL, error: null });
+  res.type("html").send(renderHome({ chats, models: MODELS, selectedModel: DEFAULT_MODEL, error: null }));
 });
 
 app.post("/new", async (req, res) => {
@@ -50,10 +54,10 @@ app.post("/new", async (req, res) => {
   const model = req.body.model;
   if (!prompt || prompt.length > 5000 || !isSupportedModel(model)) {
     const chats = await Chat.find({ chat_id: req.chatId }).sort({ createdAt: 1, _id: 1 }).lean();
-    return res.status(400).render("home", {
+    return res.status(400).type("html").send(renderHome({
       chats, models: MODELS, selectedModel: isSupportedModel(model) ? model : DEFAULT_MODEL,
       error: "Enter a prompt of up to 5,000 characters and select a supported model.",
-    });
+    }));
   }
 
   // Use the most recent 20 complete turns in chronological order.
@@ -79,10 +83,10 @@ app.post("/new", async (req, res) => {
     const failure = describeGenerationError(error);
     console.error("Chat generation failed:", { model, status: failure.status, type: error.name });
     const chats = await Chat.find({ chat_id: req.chatId }).sort({ createdAt: 1, _id: 1 }).lean();
-    return res.status(502).render("home", {
+    return res.status(502).type("html").send(renderHome({
       chats, models: MODELS, selectedModel: model,
       error: failure.message,
-    });
+    }));
   }
   await Chat.updateOne({ _id: chat._id }, { $set: { ai_response: text, status: "completed" } });
   return res.redirect(303, "/");
